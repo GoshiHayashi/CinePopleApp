@@ -1,4 +1,4 @@
 package course.examples.cinepople.model;
 
-public class ChatViewModel {
+public class ChatMessage {
 }

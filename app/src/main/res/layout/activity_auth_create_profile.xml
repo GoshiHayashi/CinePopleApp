@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/background_color"
+    android:fitsSystemWindows="true"
+    tools:context=".activity.auth.signup.CreateProfileActivity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginBottom="10dp"
+        android:layout_marginTop="20dp"
+        android:layout_marginHorizontal="30dp"
+        android:gravity="start">
+
+        <ImageButton
+            android:id="@+id/btn_return"
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:background="@drawable/ic_return"
+            android:scaleType="fitCenter"
+            android:padding="8dp"
+            app:tint="@color/text_color"
+            android:contentDescription="@string/description_btn_return" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:paddingHorizontal="30dp"
+        android:paddingBottom="24dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/create_profile_title"
+            android:textColor="@color/text_color"
+            android:textSize="20sp"
+            android:fontFamily="@font/montserrat_extrabold"
+            android:textAllCaps="true"
+            android:layout_marginBottom="10dp"
+            android:maxLines="1"/>
+
+        <TextView
+            style="@style/Subtitle"
+            android:justificationMode="inter_word"
+            tools:targetApi="26"
+            android:text="@string/create_profile_subtitle"/>
+
+        <RelativeLayout
+            android:layout_width="70dp"
+            android:layout_height="70dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="32dp">
+
+            <com.google.android.material.imageview.ShapeableImageView
+                android:id="@+id/img_avatar"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_alignParentStart="true"
+                android:scaleType="centerCrop"
+                android:src="@drawable/ic_profile"
+                app:shapeAppearanceOverlay="@style/CircularShapeAppearance" />
+
+            <ImageView
+                android:id="@+id/btn_edit_avatar"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:padding="6dp"
+                android:background="@drawable/ic_update_avt"
+                android:backgroundTint="@color/text_color"
+                android:layout_alignParentEnd="true"
+                android:layout_alignParentBottom="true"/>
+        </RelativeLayout>
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:layout_marginTop="20dp"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:id="@+id/input_fullname"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="15dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/Label"
+                        android:text="@string/lb_full_name" />
+
+                    <EditText
+                        android:id="@+id/ed_fullname"
+                        style="@style/MyEditText.FormInput"
+                        android:autofillHints="fullnamw"
+                        android:drawableStart="@drawable/ic_profile"
+                        android:hint="@string/hint_full_name"
+                        android:inputType="text"
+                        android:paddingHorizontal="16dp"
+                        android:paddingVertical="16dp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/input_phone"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="15dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/Label"
+                        android:text="@string/lb_phone" />
+
+                    <EditText style="@style/MyEditText.FormInput"
+                        android:id="@+id/ed_phone"
+                        android:autofillHints="fullname"
+                        android:drawableStart="@drawable/ic_phone"
+                        android:hint="@string/hint_phone"
+                        android:inputType="textPhonetic"
+                        android:paddingHorizontal="16dp"
+                        android:paddingVertical="16dp" />
+                </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/input_gender"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="15dp"
+                android:orientation="vertical">
+                <TextView
+                    style="@style/Label"
+                    android:text="@string/lb_gender"/>
+
+                <TextView style="@style/MyEditText.FormInput"
+                    android:id="@+id/tv_gender"
+                    android:autofillHints="phone"
+                    android:hint="@string/hint_gender"
+                    android:drawableStart="@drawable/ic_gender"
+                    android:inputType="text"
+                    android:paddingHorizontal="16dp"
+                    android:paddingVertical="16dp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/input_birthday"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="15dp"
+                android:orientation="vertical">
+                <TextView
+                    style="@style/Label"
+                    android:text="Your Birthday"/>
+
+                <EditText style="@style/MyEditText.FormInput"
+                    android:id="@+id/et_birthday"
+                    android:hint="@string/hint_birthday"
+                    android:drawableTint="@color/text_color"
+                    android:drawableStart="@drawable/ic_calendar"
+                    android:paddingHorizontal="16dp"
+                    android:paddingVertical="16dp"
+                    android:focusable="false"
+                    android:clickable="true" />
+            </LinearLayout>
+            </LinearLayout>
+        </ScrollView>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_next"
+                style="@style/MyButton.Primary.FullWidth"
+                android:paddingVertical="16dp"
+                android:text="@string/btn_next" />
+        </LinearLayout>
+    </LinearLayout>
+
+</LinearLayout>
