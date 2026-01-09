@@ -5,8 +5,15 @@ plugins {
     id("com.google.gms.google-services")
 }
 
-val localProps = Properties().apply {
-    load(File(rootProject.rootDir, "local.properties").inputStream())
+val localProps = Properties()
+val localPropsFile = File(rootProject.rootDir, "local.properties")
+
+if (localPropsFile.exists()) {
+    localPropsFile.inputStream().use {
+        localProps.load(it)
+    }
+} else {
+    println("BuildLog: local.properties không tồn tại, bỏ qua việc tải các thuộc tính cục bộ.")
 }
 
 val FB_APP_ID = localProps.getProperty("FACEBOOK_APP_ID") ?: ""
