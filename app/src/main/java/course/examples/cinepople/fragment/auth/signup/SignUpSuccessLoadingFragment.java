@@ -10,7 +10,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
-import course.examples.cinepople.databinding.FragmentAuthSignUpSuccessBinding; // <--- THAY ĐỔI TÊN NÀY
+import course.examples.cinepople.databinding.FragmentAuthSignUpSuccessBinding;
 
 import course.examples.cinepople.activity.main.MainActivity;
 

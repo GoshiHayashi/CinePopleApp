@@ -8,11 +8,10 @@ import androidx.lifecycle.ViewModel;
 import java.util.List;
 
 import course.examples.cinepople.domain.Cinema;
-import course.examples.cinepople.repository.CinemaRepository;
+import course.examples.cinepople.data.repository.CinemaRepository;
 
 public class CinemaViewModel extends ViewModel {
 
-    // 🟢 Định nghĩa TAG để dễ dàng tìm kiếm trong Logcat
     private static final String TAG = "CinemaViewModel";
 
     private final CinemaRepository repository;

@@ -3,6 +3,7 @@ package course.examples.cinepople.fragment.home;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -32,7 +33,6 @@ public class HomeFragment extends Fragment
     private FragmentMainHomeBinding binding;
     private HomeViewModel viewModel;
 
-    // Adapters & Lists
     private TopMoviesAdapter sliderAdapter;
     private List<Movie> topMovieList;
     private MoviePosterAdapter nowPlayingAdapter;
@@ -40,9 +40,22 @@ public class HomeFragment extends Fragment
     private MoviePosterAdapter comingSoonAdapter;
     private List<Movie> comingSoonList;
 
+    @Override
+    public void onAttach(@NonNull Context context) {
+        super.onAttach(context);
+        Log.d(TAG, "onAttach: Fragment is attached to the activity.");
+    }
+
+    @Override
+    public void onCreate(@Nullable Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        Log.d(TAG, "onCreate: Fragment is being created.");
+    }
+
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
+        Log.d(TAG, "onCreateView: Inflating fragment layout.");
         binding = FragmentMainHomeBinding.inflate(inflater, container, false);
         return binding.getRoot();
     }
@@ -50,21 +63,30 @@ public class HomeFragment extends Fragment
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-
-        // 1. Init ViewModel
+        Log.d(TAG, "onViewCreated: View is created, initializing ViewModel and views.");
         viewModel = new ViewModelProvider(this).get(HomeViewModel.class);
 
-        // 2. Setup UI
         setupViews();
-
-        // 3. Observe Data (Fragment chỉ việc nhận data đã lọc và hiển thị)
         observeViewModel();
 
-        // 4. Call API
+        Log.d(TAG, "onViewCreated: Fetching all home data from ViewModel.");
         viewModel.fetchAllHomeData();
     }
 
+    @Override
+    public void onStart() {
+        super.onStart();
+        Log.d(TAG, "onStart: Fragment is visible to the user.");
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        Log.d(TAG, "onResume: Fragment is in the foreground and can be interacted with.");
+    }
+
     private void setupViews() {
+        Log.d(TAG, "setupViews: Setting up adapters and layout managers.");
         Context context = requireContext();
 
         // Top Movies Slider
@@ -92,9 +114,10 @@ public class HomeFragment extends Fragment
     }
 
     private void observeViewModel() {
-        // ViewModel đã lọc sẵn (Top=3, Now=6, Soon=6), Fragment chỉ việc hiển thị
+        Log.d(TAG, "observeViewModel: Setting up observers for LiveData.");
         viewModel.getTopMovies().observe(getViewLifecycleOwner(), movies -> {
             if (movies != null) {
+                Log.d(TAG, "TopMovies updated: " + movies.size() + " items.");
                 topMovieList.clear();
                 topMovieList.addAll(movies);
                 sliderAdapter.notifyDataSetChanged();
@@ -104,6 +127,7 @@ public class HomeFragment extends Fragment
 
         viewModel.getNowPlayingMovies().observe(getViewLifecycleOwner(), movies -> {
             if (movies != null) {
+                Log.d(TAG, "NowPlayingMovies updated: " + movies.size() + " items.");
                 nowPlayingList.clear();
                 nowPlayingList.addAll(movies);
                 nowPlayingAdapter.notifyDataSetChanged();
@@ -112,6 +136,7 @@ public class HomeFragment extends Fragment
 
         viewModel.getComingSoonMovies().observe(getViewLifecycleOwner(), movies -> {
             if (movies != null) {
+                Log.d(TAG, "ComingSoonMovies updated: " + movies.size() + " items.");
                 comingSoonList.clear();
                 comingSoonList.addAll(movies);
                 comingSoonAdapter.notifyDataSetChanged();
@@ -120,11 +145,13 @@ public class HomeFragment extends Fragment
 
         viewModel.getIsLoading().observe(getViewLifecycleOwner(), isLoading -> {
             if (binding == null) return;
+            Log.d(TAG, "IsLoading state changed: " + isLoading);
             binding.progressBar.setVisibility(isLoading ? View.VISIBLE : View.GONE);
         });
 
         viewModel.getErrorMessage().observe(getViewLifecycleOwner(), error -> {
             if (error != null) {
+                Log.e(TAG, "Error received: " + error);
                 Toast.makeText(getContext(), error, Toast.LENGTH_SHORT).show();
             }
         });
@@ -132,6 +159,7 @@ public class HomeFragment extends Fragment
 
     @Override
     public void onMovieClick(Movie movie) {
+        Log.i(TAG, "onMovieClick: Clicked on movie '" + movie.getTitle() + "' (ID: " + movie.getId() + ")");
         Intent intent = new Intent(getActivity(), MovieDetailsActivity.class);
         intent.putExtra(MovieDetailsActivity.MOVIE_ID_KEY, movie.getId());
         startActivity(intent);
@@ -142,15 +170,20 @@ public class HomeFragment extends Fragment
             @Override
             public void onPageSelected(int position) {
                 super.onPageSelected(position);
+                Log.d(TAG, "ViewPager page selected: " + position);
                 updateTopMovieInfo(position);
             }
         });
     }
 
     private void updateTopMovieInfo(int position) {
-        if (topMovieList == null || topMovieList.isEmpty() || position >= topMovieList.size()) return;
+        if (topMovieList == null || topMovieList.isEmpty() || position >= topMovieList.size()) {
+            Log.w(TAG, "updateTopMovieInfo: Cannot update info, list is empty or position is out of bounds.");
+            return;
+        }
         Movie selectedMovie = topMovieList.get(position);
-        if (binding.tvMovieTitle != null) binding.tvMovieTitle.setText(selectedMovie.getTitle());
+        binding.tvMovieTitle.setText(selectedMovie.getTitle());
+        binding.tvMovieDuration.setText(selectedMovie.getDuration()+ " minutes");
     }
 
     private void setupSliderTransformer() {
@@ -163,11 +196,34 @@ public class HomeFragment extends Fragment
         });
     }
 
+    @Override
+    public void onPause() {
+        super.onPause();
+        Log.d(TAG, "onPause: Fragment is no longer in the foreground.");
+    }
 
+    @Override
+    public void onStop() {
+        super.onStop();
+        Log.d(TAG, "onStop: Fragment is no longer visible.");
+    }
 
     @Override
     public void onDestroyView() {
         super.onDestroyView();
+        Log.d(TAG, "onDestroyView: View is being destroyed, cleaning up binding.");
         binding = null;
+    }
+
+    @Override
+    public void onDetach() {
+        super.onDetach();
+        Log.d(TAG, "onDetach: Fragment is being detached from the activity.");
+    }
+
+    @Override
+    public void onDestroy() {
+        super.onDestroy();
+        Log.d(TAG, "onDestroy: Fragment is being destroyed.");
     }
 }

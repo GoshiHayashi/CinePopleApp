@@ -21,10 +21,7 @@ public class CinemaAdapter extends RecyclerView.Adapter<CinemaAdapter.CinemaView
 
     private Context context;
     private List<Map.Entry<String, List<Showtime>>> groupedList;
-
-    // 🟢 THÊM BIẾN: Map lưu địa chỉ (Key: Tên rạp, Value: Địa chỉ)
     private Map<String, String> addressMap = new HashMap<>();
-
     private OnTimeClickListener listener;
 
     public interface OnTimeClickListener {
@@ -37,10 +34,9 @@ public class CinemaAdapter extends RecyclerView.Adapter<CinemaAdapter.CinemaView
         this.listener = listener;
     }
 
-    // 🟢 HÀM MỚI: Cập nhật danh sách địa chỉ từ bên ngoài vào
     public void setAddressMap(Map<String, String> newAddressMap) {
         this.addressMap = newAddressMap;
-        notifyDataSetChanged(); // Refresh lại giao diện để hiện địa chỉ
+        notifyDataSetChanged();
     }
 
     @NonNull
@@ -56,23 +52,16 @@ public class CinemaAdapter extends RecyclerView.Adapter<CinemaAdapter.CinemaView
         String cinemaName = entry.getKey();
         List<Showtime> showtimes = entry.getValue();
 
-        // 1. Tên rạp
         holder.tvName.setText(cinemaName);
 
-        // 🟢 2. LẤY ĐỊA CHỈ TỪ MAP (Dựa vào tên rạp)
         String address = addressMap.get(cinemaName);
         if (address != null && !address.isEmpty()) {
             holder.tvAddress.setText(address);
             holder.tvAddress.setVisibility(View.VISIBLE);
         } else {
             holder.tvAddress.setText("Đang cập nhật...");
-            // holder.tvAddress.setVisibility(View.GONE); // Hoặc ẩn đi nếu muốn
         }
 
-        // 3. Khoảng cách (Giả lập)
-        holder.tvDistance.setText("2.5km");
-
-        // 4. Setup RecyclerView con
         TimeAdapter timeAdapter = new TimeAdapter(showtimes, listener);
         GridLayoutManager layoutManager = new GridLayoutManager(context, 3);
         holder.rvTimeSlots.setLayoutManager(layoutManager);
@@ -87,17 +76,14 @@ public class CinemaAdapter extends RecyclerView.Adapter<CinemaAdapter.CinemaView
     public static class CinemaViewHolder extends RecyclerView.ViewHolder {
         TextView tvName, tvAddress, tvDistance;
         RecyclerView rvTimeSlots;
-
         public CinemaViewHolder(@NonNull View itemView) {
             super(itemView);
             tvName = itemView.findViewById(R.id.text_cinema_name);
             tvAddress = itemView.findViewById(R.id.text_cinema_address);
-            tvDistance = itemView.findViewById(R.id.text_cinema_distance);
             rvTimeSlots = itemView.findViewById(R.id.recycler_time_slots);
         }
     }
 
-    // ... (TimeAdapter giữ nguyên) ...
     private class TimeAdapter extends RecyclerView.Adapter<TimeAdapter.TimeViewHolder> {
         private List<Showtime> showtimes;
         private OnTimeClickListener timeClickListener;

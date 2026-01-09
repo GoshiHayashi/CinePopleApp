@@ -20,7 +20,7 @@ import course.examples.cinepople.viewmodel.SelectSeatsViewModel;
 public class SeatsAdapter extends RecyclerView.Adapter<SeatsAdapter.SeatViewHolder> {
 
     private List<Seat> seats = new ArrayList<>();
-    private List<String> selectedIds = new ArrayList<>(); // Danh sách ID đang chọn để đổi màu
+    private List<String> selectedIds = new ArrayList<>();
     private SelectSeatsViewModel viewModel;
 
     public SeatsAdapter(SelectSeatsViewModel viewModel) {
@@ -32,7 +32,6 @@ public class SeatsAdapter extends RecyclerView.Adapter<SeatsAdapter.SeatViewHold
         notifyDataSetChanged();
     }
 
-    // Cập nhật danh sách đang chọn từ ViewModel để render lại màu
     public void updateSelectedIds(List<String> ids) {
         this.selectedIds = ids;
         notifyDataSetChanged();
@@ -69,7 +68,7 @@ public class SeatsAdapter extends RecyclerView.Adapter<SeatsAdapter.SeatViewHold
 
             if (seat.isSold()) {
                 // Ghế đã bán: Màu xám, không click được
-                tvSeat.setBackgroundResource(R.drawable.bg_seat_chosen);
+                tvSeat.setBackgroundResource(R.drawable.bg_main_color);
                 tvSeat.setTextColor(Color.WHITE);
                 tvSeat.setEnabled(false);
             } else if (selectedIds.contains(seat.getCode())) {

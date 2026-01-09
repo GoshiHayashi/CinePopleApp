@@ -1,23 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="background_color">#1f283e</color>
-    <color name="background_poster">#000000</color>
+    <color name="main_color">#E50914</color>
+    <color name="main_color_dark">#B20710</color>
+    <color name="white_main_color">#F8F9FA</color>
+    <color name="background_poster">#121212</color>
+    <color name="card_color">#FFFFFF</color>
 
-    <color name="text_color">#FFFFFF</color>
-    <color name="tag_color">#AFAFAF</color>
+    <color name="black_color">#1A1A1A</color>
+    <color name="text_color_dark">#FFFFFF</color>
+    <color name="hint_color">#8E8E93</color>
+    <color name="tag_color">#EEEEEE</color>
+    <color name="line_color">#E0E0E0</color>
+    <color name="icon_color">#2C3E50</color>
+    <!--    Seat Status    -->
+    <color name="seat_available">#BDC3C7</color>
+    <color name="seat_occupied">#4A4A4A</color>
+    <color name="seat_selected">#E50914</color>
+
     <color name="btn_text_color">#FFFFFF</color>
-    <color name="rating_text_color">#FFFFFF</color>
-
-    <color name="line_color">#AAAAAA</color>
-    <color name="hint_color">#757575</color>
-    <color name="icon_color">#FFFFFF</color>
-    <color name="card_color">#000000</color>
-
-    <color name="main_color">#FF0B55</color>
-
-    <color name="icon_pause_color">#AFAFAF</color>
-
-
-    <color name="seat_available">#6E6767</color>
-    <color name="seat_occupied">#DC5252</color>
-</resources>
+    <color name="rating_text_color">#FFC107</color> </resources>

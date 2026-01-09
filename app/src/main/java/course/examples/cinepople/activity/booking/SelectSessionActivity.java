@@ -1,7 +1,7 @@
 package course.examples.cinepople.activity.booking;
 
 import android.os.Bundle;
-import android.util.Log; // 🟢 Import Log
+import android.util.Log;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.FragmentTransaction;
@@ -21,7 +21,7 @@ public class SelectSessionActivity extends AppCompatActivity
         implements RegionSelectFragment.OnProvinceSelectedListener,
         CinemaSelectFragment.OnLocationFilterClickListener {
 
-    private static final String TAG = "SelectSessionActivity"; // 🟢 Tag để lọc log
+    private static final String TAG = "SelectSessionActivity";
     private ActivitySelectionSessionBinding binding;
     private RegionViewModel regionViewModel;
     private String movieId;

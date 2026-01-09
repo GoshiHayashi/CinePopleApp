@@ -5,7 +5,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="12dp"
+    android:layout_marginBottom="18dp"
     app:cardCornerRadius="16dp"
     android:backgroundTint="@color/card_color"
     app:cardElevation="6dp">
@@ -38,16 +38,16 @@
             android:id="@+id/tv_movie_title"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="12dp"
+            tools:text="The Silence of the Lambs"
             android:textColor="@color/text_color"
             android:textSize="16sp"
             android:textStyle="bold"
             android:maxLines="1"
             android:ellipsize="end"
+            android:layout_marginStart="12dp"
             app:layout_constraintTop_toTopOf="@id/movie_poster_container"
             app:layout_constraintStart_toEndOf="@id/movie_poster_container"
-            app:layout_constraintEnd_toEndOf="parent"
-            tools:text="The Silence of the Lambs" />
+            app:layout_constraintEnd_toEndOf="parent"/>
 
         <TextView
             android:id="@+id/tv_movie_genre"
@@ -55,7 +55,8 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
             android:textColor="@color/text_color"
-            android:textSize="12sp"
+            android:textSize="11sp"
+            android:fontFamily="@font/montserrat"
             android:maxLines="1"
             android:ellipsize="end"
             app:layout_constraintTop_toBottomOf="@id/tv_movie_title"
@@ -68,25 +69,26 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
-            android:background="@drawable/bg_rating"
-            android:paddingHorizontal="8dp"
+            android:background="@drawable/bg_main_color"
+            android:paddingHorizontal="6dp"
             android:paddingVertical="2dp"
             android:text="16+"
             android:textColor="@color/rating_text_color"
-            android:textSize="12sp"
+            android:textSize="11sp"
             android:textStyle="bold"
             app:layout_constraintStart_toStartOf="@id/tv_movie_title"
             app:layout_constraintTop_toBottomOf="@id/tv_movie_genre" />
 
         <TextView
-            android:id="@+id/text_age_rating_desc"
+            android:id="@+id/tv_age_rating_desc"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="5dp"
             android:fontFamily="@font/montserrat"
+            android:maxLines="1"
             android:text="For audiences 16 and older"
             android:textColor="@color/text_color"
-            android:textSize="12sp"
+            android:textSize="11sp"
             app:layout_constraintBottom_toBottomOf="@id/text_age_rating"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toEndOf="@id/text_age_rating"
@@ -97,65 +99,68 @@
             android:layout_width="0dp"
             android:layout_height="0dp"
             android:layout_marginTop="6dp"
-            android:ellipsize="end"
-            android:maxLines="3"
-            android:fontFamily="@font/montserrat"
-            android:textColor="@color/text_color"
-            android:textSize="12sp"
-            android:justificationMode="inter_word"
-            app:layout_constraintBottom_toTopOf="@id/btn_container"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="@id/tv_movie_title"
-        app:layout_constraintTop_toBottomOf="@+id/text_age_rating_desc"
-        app:layout_constraintVertical_bias="0"
-        tools:text="Clarice Starling is a top student at the FBI's training academy. Jack Crawford wants Clarice to interview Dr. Hannibal..." />
 
-        <androidx.constraintlayout.widget.ConstraintLayout
+            android:ellipsize="end"
+            android:fontFamily="@font/montserrat"
+            android:justificationMode="inter_word"
+            android:maxLines="2"
+            android:textColor="@color/text_color"
+            android:textSize="11sp"
+
+            android:lineSpacingExtra="1dp"
+            app:layout_constraintBottom_toBottomOf="@+id/btn_container"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="@id/tv_movie_title"
+            app:layout_constraintTop_toBottomOf="@+id/tv_age_rating_desc"
+            app:layout_constraintVertical_bias="0"
+            tools:text="Clarice Starling is a top student at the FBI's training academy. Jack Crawford wants Clarice to interview Dr. Hannibal..." />
+
+        <LinearLayout
             android:id="@+id/btn_container"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            app:layout_constraintBottom_toBottomOf="@id/movie_poster_container"
+            android:layout_height="match_parent"
+            android:layout_marginStart="12dp"
+            android:ellipsize="end"
+            android:orientation="horizontal"
+            android:gravity="end"
+            app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="@id/tv_movie_title">
+            app:layout_constraintStart_toEndOf="@id/movie_poster_container">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_information"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="10dp"
+
+                app:strokeWidth="1dp"
+                app:strokeColor="@color/main_color"
+                android:backgroundTint="@color/card_color"
+
+                android:text="@string/btn_info"
+                android:textColor="@color/main_color"
+                android:fontFamily="@font/montserrat_bold"
+                android:textSize="11sp"
+
+                android:visibility="visible"
+                app:cornerRadius="18dp"/>
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_booking"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+
+                app:backgroundTint="@color/main_color"
+
                 android:text="@string/btn_book"
                 android:textColor="@color/btn_text_color"
-                android:textSize="12sp"
-                app:backgroundTint="@color/main_color"
-                app:cornerRadius="18dp"
-                android:minWidth="0dp"
-                android:minHeight="0dp"
-                android:paddingVertical="8dp"
-                android:paddingHorizontal="16dp"
-                android:visibility="gone"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintBottom_toBottomOf="parent" />
-
-            <com.google.android.material.button.MaterialButton style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-                android:id="@+id/btn_information"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/btn_info"
                 android:fontFamily="@font/montserrat_bold"
-                android:textSize="12sp"
-                android:minWidth="0dp"
-                android:minHeight="0dp"
-                android:paddingVertical="8dp"
-                android:paddingHorizontal="16dp"
-                android:textColor="@color/main_color"
-                app:strokeColor="@color/main_color"
-                app:cornerRadius="18dp"
-                android:visibility="gone"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintBottom_toBottomOf="parent" />
-        </androidx.constraintlayout.widget.ConstraintLayout>
+                android:textSize="11sp"
+
+                android:visibility="visible"
+                app:cornerRadius="18dp" />
+
+        </LinearLayout>
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </com.google.android.material.card.MaterialCardView>

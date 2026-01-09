@@ -27,7 +27,7 @@
             android:id="@+id/tv_region_name"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="12dp"
+            android:layout_marginStart="5dp"
             android:textColor="@color/main_color"
             android:fontFamily="@font/montserrat_bold"
             android:textSize="16sp"
@@ -38,6 +38,7 @@
     <View
         android:layout_width="match_parent"
         android:layout_height="2dp"
+        android:layout_marginBottom="10dp"
         android:background="@color/main_color" />
 
 </LinearLayout>

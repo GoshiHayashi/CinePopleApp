@@ -7,7 +7,6 @@
     android:layout_height="wrap_content"
     android:paddingVertical="8dp">
 
-    <!-- Icon bên trái -->
     <ImageView
         android:id="@+id/iv_option_icon"
         android:layout_width="24dp"
@@ -17,14 +16,13 @@
         app:layout_constraintBottom_toBottomOf="parent"
         tools:src="@drawable/ic_list" />
 
-    <!-- Tiêu đề (VD: "Watchlist") -->
     <TextView
         android:id="@+id/tv_option_title"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="16dp"
         android:fontFamily="@font/montserrat_semibold"
-        android:textColor="@color/text_color"
+        android:textColor="@color/text_primary"
         android:textSize="16sp"
         app:layout_constraintStart_toEndOf="@id/iv_option_icon"
         app:layout_constraintEnd_toStartOf="@id/tv_option_value"
@@ -32,14 +30,13 @@
         app:layout_constraintBottom_toBottomOf="parent"
         tools:text="Tên tùy chọn" />
 
-    <!-- Giá trị phụ (VD: "English (US)") -->
     <TextView
         android:id="@+id/tv_option_value"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginEnd="12dp"
         android:fontFamily="@font/montserrat_medium"
-        android:textColor="@color/text_color"
+        android:textColor="@color/text_primary"
         android:textSize="14sp"
         app:layout_constraintEnd_toStartOf="@id/iv_option_arrow"
         app:layout_constraintTop_toTopOf="parent"

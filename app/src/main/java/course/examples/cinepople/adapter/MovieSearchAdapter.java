@@ -59,51 +59,46 @@ public class MovieSearchAdapter extends RecyclerView.Adapter<MovieSearchAdapter.
     // --- ViewHolder ---
     public class MovieViewHolder extends RecyclerView.ViewHolder {
         ImageView imgPoster;
-        TextView tvTitle, tvGenre, tvDescription;
+        TextView tvTitle, tvGenre, tvDescription, tvAgeRating;
         MaterialButton btnBooking, btnInformation;
 
         public MovieViewHolder(@NonNull View itemView) {
             super(itemView);
-            // Tìm các View từ layout item_movie_search.xml
+
             imgPoster = itemView.findViewById(R.id.img_movie_poster);
             tvTitle = itemView.findViewById(R.id.tv_movie_title);
             tvGenre = itemView.findViewById(R.id.tv_movie_genre);
             tvDescription = itemView.findViewById(R.id.tv_movie_description);
+            tvAgeRating = itemView.findViewById(R.id.tv_age_rating_desc);
             btnBooking = itemView.findViewById(R.id.btn_booking);
             btnInformation = itemView.findViewById(R.id.btn_information);
+
         }
 
         public void bind(final Movie movie, final OnMovieClickListener listener) {
-            // 1. Điền dữ liệu
+
             tvTitle.setText(movie.getTitle());
             tvDescription.setText(movie.getDescription());
+            tvAgeRating.setText(context.getString(R.string.age_rating_desc) + " " + movie.getAgeRating());
 
-            // Nối các thể loại (genres) lại với nhau
             if (movie.getGenres() != null && !movie.getGenres().isEmpty()) {
                 tvGenre.setText(TextUtils.join(", ", movie.getGenres()));
             } else {
                 tvGenre.setText("N/A");
             }
 
-            // 2. Tải ảnh Poster
             Glide.with(itemView.getContext())
-                    .load(movie.getPosterUrl()) // Dùng poster (ảnh dọc)
+                    .load(movie.getPosterUrl())
                     .apply(new RequestOptions().transform(new RoundedCorners(16)))
                     .into(imgPoster);
 
-            // 3. Logic hiển thị nút (Booking vs Information)
-            // Giả sử trường 'status' là "now_showing" hoặc "coming_soon"
+            btnInformation.setVisibility(View.VISIBLE);
+
             if ("now_showing".equals(movie.getStatus())) {
                 btnBooking.setVisibility(View.VISIBLE);
-                btnInformation.setVisibility(View.GONE);
             } else {
-                // Mặc định cho "coming_soon" hoặc các trạng thái khác
-                btnBooking.setVisibility(View.GONE);
-                btnInformation.setVisibility(View.VISIBLE);
+                btnBooking.setVisibility(View.GONE);;
             }
-
-            // 4. Gán sự kiện click (cho cả item và các nút)
-            // Fragment của bạn chỉ định nghĩa 1 click duy nhất (để mở Details)
             View.OnClickListener clickListener = v -> listener.onMovieClick(movie);
 
             itemView.setOnClickListener(clickListener);

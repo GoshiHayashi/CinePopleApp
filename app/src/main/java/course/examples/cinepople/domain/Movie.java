@@ -41,9 +41,4 @@ public class Movie {
     public String getAgeRating() { return ageRating; }
     public boolean isTopMovie(){ return isTopMovie;}
     public String getStatus() { return status; }
-
-    @Exclude
-    public void setId(String id) { this.id = id; }
-    public void setTitle(String title) { this.title = title; }
-    public void setPosterUrl(String posterUrl) { this.posterUrl = posterUrl; }
 }

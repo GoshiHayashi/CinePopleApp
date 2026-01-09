@@ -1,7 +1,7 @@
 package course.examples.cinepople.data.remote.api;
 
 import java.util.concurrent.TimeUnit;
-// import course.examples.cinepople.BuildConfig; // <-- TẠM COMMENT DÒNG NÀY
+
 import okhttp3.OkHttpClient;
 import okhttp3.logging.HttpLoggingInterceptor;
 import retrofit2.Retrofit;
@@ -15,18 +15,24 @@ public class ApiClient {
 
     public static Retrofit getClient() {
         if (retrofit == null) {
-
+            // 1. Cấu hình Logging (Chỉ bật khi Debug để xem log request/response)
             HttpLoggingInterceptor logging = new HttpLoggingInterceptor();
             logging.setLevel(HttpLoggingInterceptor.Level.BODY);
 
+            // 2. Cấu hình OkHttpClient
             OkHttpClient.Builder httpClient = new OkHttpClient.Builder();
-            httpClient.addInterceptor(new AuthInterceptor());
-            httpClient.addInterceptor(logging);
 
+            // 🟢 THÊM: AuthInterceptor tự động gắn Token vào mọi request
+            httpClient.addInterceptor(new AuthInterceptor());
+
+            // Thêm Logging
+            httpClient.addInterceptor(logging);
+            
             httpClient.connectTimeout(30, TimeUnit.SECONDS);
             httpClient.readTimeout(30, TimeUnit.SECONDS);
             httpClient.writeTimeout(30, TimeUnit.SECONDS);
 
+            // 3. Khởi tạo Retrofit
             retrofit = new Retrofit.Builder()
                     .baseUrl(BASE_URL)
                     .addConverterFactory(GsonConverterFactory.create())

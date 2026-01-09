@@ -2,7 +2,7 @@ package course.examples.cinepople.activity.booking;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.util.Log; // 🟢 Import Log
+import android.util.Log;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
@@ -17,9 +17,9 @@ import course.examples.cinepople.adapter.SeatsAdapter;
 import course.examples.cinepople.databinding.ActivitySelectionSeatsBinding;
 import course.examples.cinepople.viewmodel.SelectSeatsViewModel;
 
+
 public class SelectSeatsActivity extends AppCompatActivity {
 
-    // 🟢 1. KHAI BÁO TAG
     private static final String TAG = "SelectSeatsActivity";
 
     private ActivitySelectionSeatsBinding binding;
@@ -44,7 +44,6 @@ public class SelectSeatsActivity extends AppCompatActivity {
 
         viewModel = new ViewModelProvider(this).get(SelectSeatsViewModel.class);
 
-        // 1. Nhận dữ liệu từ Intent
         sessionId = getIntent().getStringExtra(SESSION_ID_KEY);
         sessionTime = getIntent().getStringExtra(SESSION_TIME_KEY);
         String cinemaName = getIntent().getStringExtra("CINEMA_NAME");
@@ -52,11 +51,9 @@ public class SelectSeatsActivity extends AppCompatActivity {
         movieId = getIntent().getStringExtra("MOVIE_ID");
         String movieTitle = getIntent().getStringExtra("MOVIE_TITLE");
 
-        // 🟢 Log kiểm tra dữ liệu đầu vào
         Log.d(TAG, "onCreate: Activity Started.");
         Log.d(TAG, "Intent Data -> ID: " + sessionId + " | Time: " + sessionTime + " | Cinema: " + cinemaName + " | Movie: " + movieTitle);
 
-        // 2. Cài đặt Toolbar
         binding.toolbarTitle.setText(cinemaName);
         binding.toolbarSubtitle.setText(movieTitle);
         binding.toolbar.setNavigationOnClickListener(v -> {
@@ -64,10 +61,8 @@ public class SelectSeatsActivity extends AppCompatActivity {
             onBackPressed();
         });
 
-        // 3. Setup RecyclerView
         setupRecyclerView();
 
-        // 4. Load dữ liệu
         if (sessionId != null) {
             Log.d(TAG, "Calling viewModel.loadSessionData with ID: " + sessionId);
             viewModel.loadSessionData(sessionId);
@@ -89,7 +84,6 @@ public class SelectSeatsActivity extends AppCompatActivity {
     }
 
     private void observeViewModel() {
-        // Cập nhật danh sách ghế
         viewModel.getSeatList().observe(this, seats -> {
             if (seats != null) {
                 Log.d(TAG, "Observer: Received " + seats.size() + " seats from API.");
@@ -98,15 +92,14 @@ public class SelectSeatsActivity extends AppCompatActivity {
                 Log.w(TAG, "Observer: Seat list is NULL");
             }
         });
-
-        // Cập nhật danh sách ghế đang chọn
+        
         viewModel.getSelectedSeatsIds().observe(this, selectedIds -> {
             Log.d(TAG, "Observer: Selected Seats changed -> " + selectedIds);
 
             seatsAdapter.updateSelectedIds(selectedIds);
 
             if (selectedIds == null || selectedIds.isEmpty()) {
-                binding.tvSelectedSeats.setText("Chưa chọn ghế");
+                binding.tvSelectedSeats.setText("");
                 binding.btnContinue.setEnabled(false);
                 binding.btnContinue.setAlpha(0.5f);
             } else {

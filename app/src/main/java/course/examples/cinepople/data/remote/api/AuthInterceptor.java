@@ -1,30 +1,43 @@
-package course.examples.cinepople.data.remote.api; // (Thay bằng package của bạn)
+package course.examples.cinepople.data.remote.api;
+
+import androidx.annotation.NonNull;
+
+import com.google.android.gms.tasks.Tasks;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.auth.GetTokenResult;
 
 import java.io.IOException;
+
 import okhttp3.Interceptor;
 import okhttp3.Request;
 import okhttp3.Response;
 
 public class AuthInterceptor implements Interceptor {
 
+    @NonNull
     @Override
-    public Response intercept(Chain chain) throws IOException {
-//        // Lấy SharedPreferences từ Application Context
-//        SharedPreferences sharedPref = MyApplication.getAppContext()
-//                .getSharedPreferences(LoginActivity.APP_PREFERENCES, Context.MODE_PRIVATE);
-//
-//        String token = sharedPref.getString(LoginActivity.KEY_AUTH_TOKEN, null);
-
-        // Lấy request gốc
+    public Response intercept(@NonNull Chain chain) throws IOException {
         Request originalRequest = chain.request();
-        Request.Builder requestBuilder = originalRequest.newBuilder();
+        FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
 
-//        // Nếu có token, thêm vào header
-//        if (token != null && !token.isEmpty()) {
-//            requestBuilder.addHeader("Authorization", "Bearer " + token);
-//        }
+        if (user == null) {
+            return chain.proceed(originalRequest);
+        }
 
-        Request newRequest = requestBuilder.build();
-        return chain.proceed(newRequest);
+        try {
+            GetTokenResult result = Tasks.await(user.getIdToken(false));
+            String token = result.getToken();
+
+            Request modifiedRequest = originalRequest.newBuilder()
+                    .header("Authorization", "Bearer " + token)
+                    .method(originalRequest.method(), originalRequest.body())
+                    .build();
+
+            return chain.proceed(modifiedRequest);
+
+        } catch (Exception e) {
+            return chain.proceed(originalRequest);
+        }
     }
 }
