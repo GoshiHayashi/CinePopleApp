@@ -13,7 +13,7 @@ if (localPropsFile.exists()) {
         localProps.load(it)
     }
 } else {
-    println("BuildLog: local.properties không tồn tại, bỏ qua việc tải các thuộc tính cục bộ.")
+    println("BuildLog: local.properties not exist.")
 }
 
 val FB_APP_ID = localProps.getProperty("FACEBOOK_APP_ID") ?: ""
