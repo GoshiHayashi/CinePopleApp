@@ -3,10 +3,10 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/tv_seat_code"
-    android:layout_width="25dp"
-    android:layout_height="25dp"
+    android:layout_width="30dp"
+    android:layout_height="30dp"
     android:gravity="center"
     android:textSize="12sp"
     android:textStyle="bold"
-    android:layout_margin="3dp"
+    android:layout_margin="8dp"
     tools:text="A1" />

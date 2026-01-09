@@ -16,9 +16,11 @@ public class PaymentResponse {
     @SerializedName("qrCode")
     private String qrCode;      // Chuỗi Base64 của ảnh QR
 
+    private String paymentUrl;
     // Getters
     public String getBookingId() { return bookingId; }
     public String getStatus() { return status; }
     public String getMessage() { return message; }
     public String getQrCode() { return qrCode; }
+    public String getPaymentUrl() {return paymentUrl;}
 }

@@ -5,7 +5,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/background_color">
+    android:background="@color/background_main">
 
     <androidx.core.widget.NestedScrollView
         android:id="@+id/nested_scroll_view"
@@ -34,20 +34,22 @@
                 app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
                 tools:listitem="@layout/item_date_session" />
 
-            <com.google.android.material.button.MaterialButton style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_location_filter"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="end"
-                android:gravity="center_vertical"
                 android:layout_marginEnd="20dp"
+                android:gravity="center_vertical"
                 android:text="Ho Chi Minh"
                 android:textAllCaps="true"
                 android:textColor="@color/main_color"
+                android:fontFamily="@font/montserrat_semibold"
+                app:cornerRadius="20dp"
                 app:icon="@drawable/ic_location"
                 app:iconTint="@color/main_color"
-                app:strokeColor="#DDDDDD"
-                app:cornerRadius="20dp" />
+                app:strokeColor="@color/main_color" />
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/recycler_cinemas"

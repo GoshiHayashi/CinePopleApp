@@ -5,7 +5,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/background_color"
+    android:background="@color/background_main"
     android:fitsSystemWindows="true"
     tools:context=".fragment.search.SearchFragment">
 
@@ -15,43 +15,89 @@
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="20dp"
         android:layout_marginTop="20dp"
+        app:cardBackgroundColor="#80FFFFFF"
         app:cardCornerRadius="28dp"
-        app:cardBackgroundColor="#1B000000"
-        app:layout_constraintTop_toTopOf="parent"> <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center_vertical"
-        android:paddingHorizontal="16dp"
-        android:paddingVertical="12dp">
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
 
-        <ImageView
-            android:layout_width="24dp"
-            android:layout_height="24dp"
-            android:src="@drawable/ic_search"
-            app:tint="@color/icon_color" />
-
-        <EditText
-            android:id="@+id/search_edit_text"
-            android:layout_width="0dp"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:layout_marginHorizontal="12dp"
-            android:background="@null"
-            android:hint="Searching..."
-            android:fontFamily="@font/montserrat_medium"
-            android:imeOptions="actionSearch"
-            android:inputType="text"
-            android:textSize="16dp"
-            android:maxLines="1"
-            android:textColor="@color/text_color"
-            android:textColorHint="@color/hint_color" />
+            android:gravity="center_vertical"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="12dp">
 
-        <ImageView
-            android:id="@+id/btn_filter"
-            android:layout_width="24dp"
-            android:layout_height="24dp"
-            android:src="@drawable/ic_filter"
-            app:tint="@color/icon_color"/> </LinearLayout>
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:contentDescription="Search Icon"
+                android:src="@drawable/ic_search"
+                app:tint="@color/icon_color" />
+
+            <FrameLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="12dp"
+                android:layout_weight="1">
+
+                <EditText
+                    android:id="@+id/search_edit_text"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@null"
+                    android:fontFamily="@font/montserrat"
+                    android:hint="Searching..."
+                    android:imeOptions="actionSearch"
+                    android:inputType="text"
+                    android:maxLines="1"
+                    android:textColor="@color/text_primary"
+                    android:textColorHint="@color/text_primary"
+                    android:textSize="16dp" />
+
+                <LinearLayout
+                    android:id="@+id/layout_genre_tag"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/bg_tag_selected"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="8dp"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:id="@+id/tv_selected_genre"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:ellipsize="end"
+                        android:fontFamily="@font/montserrat_bold"
+                        android:maxLines="1"
+                        android:paddingHorizontal="4dp"
+                        android:paddingVertical="2dp"
+                        android:textColor="@color/rating_text_color"
+                        android:textSize="12sp"
+                        tools:text="Action" />
+
+                    <ImageView
+                        android:id="@+id/btn_clear_genre_tag"
+                        android:layout_width="15dp"
+                        android:layout_height="15dp"
+                        android:layout_marginStart="8dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:contentDescription="Clear filter"
+                        android:src="@drawable/ic_close"
+                        app:tint="@color/rating_text_color" />
+                </LinearLayout>
+            </FrameLayout>
+
+            <ImageView
+                android:id="@+id/btn_filter"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:contentDescription="Genre Filter Icon"
+                android:src="@drawable/ic_filter"
+                app:tint="@color/icon_color" />
+        </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
 
     <HorizontalScrollView
@@ -75,7 +121,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="All"
-                android:fontFamily="@font/montserrat_semibold"
+                android:fontFamily="@font/montserrat"
                 android:checked="true" />
 
             <com.google.android.material.chip.Chip
@@ -83,7 +129,7 @@
                 style="@style/Widget.MaterialComponents.Chip.Filter"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/montserrat_semibold"
+                android:fontFamily="@font/montserrat"
                 android:text="Now Playing" />
 
             <com.google.android.material.chip.Chip
@@ -91,7 +137,7 @@
                 style="@style/Widget.MaterialComponents.Chip.Filter"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/montserrat_semibold"
+                android:fontFamily="@font/montserrat"
                 android:text="Coming Soon" />
 
         </com.google.android.material.chip.ChipGroup>
@@ -103,7 +149,7 @@
         android:layout_height="0dp"
         android:layout_marginTop="10dp"
         android:paddingHorizontal="20dp"
-        android:paddingBottom="100dp"
+        android:paddingBottom="60dp"
         android:clipToPadding="false"
         app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
         app:layout_constraintTop_toBottomOf="@id/filter_scroll_view"
@@ -114,8 +160,9 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Not Found"
-        android:textColor="@color/text_color"
+        android:textColor="@color/text_primary"
         android:textSize="16sp"
+        android:fontFamily="@font/montserrat_semibold"
         android:visibility="gone"
         app:layout_constraintTop_toBottomOf="@id/filter_scroll_view"
         app:layout_constraintBottom_toBottomOf="parent"

@@ -5,7 +5,11 @@
     android:layout_height="wrap_content"
     android:orientation="vertical"
     android:gravity="center"
-    android:padding="24dp"
+    android:padding="30dp"
+    android:layout_margin="20dp"
+    android:elevation="10dp"
+    android:clipChildren="false"
+    android:clipToPadding="false"
     android:background="@drawable/rounded_dialog_background">
 
     <ImageView
@@ -27,7 +31,7 @@
         android:textColor="@color/main_color"
         android:textSize="20sp"
         android:textStyle="bold"
-        android:layout_marginBottom="8dp"/>
+        android:layout_marginBottom="15dp"/>
 
     <TextView
         android:id="@+id/tv_dialog_message"
@@ -36,7 +40,7 @@
         android:text="Message"
         android:fontFamily="@font/montserrat_semibold"
         android:textColor="@color/text_color"
-        android:textSize="14sp"
+        android:textSize="16sp"
         android:gravity="center"
-        android:lineSpacingExtra="4dp"/>
+        android:lineSpacingExtra="5dp"/>
 </LinearLayout>

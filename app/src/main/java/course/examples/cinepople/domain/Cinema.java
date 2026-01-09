@@ -1,39 +1,45 @@
 package course.examples.cinepople.domain;
 
 import java.util.Objects;
+import com.google.gson.annotations.SerializedName;
 
 public class Cinema {
-    private String id; // ID của rạp (ví dụ: "cine_pople_1")
+    @SerializedName("id")
+    private String id;
+    @SerializedName("name")
     private String name;
+    @SerializedName("address")
     private String address;
+    @SerializedName("regionId")
+    private String regionId;
 
-    // Constructor rỗng (Bắt buộc cho Firestore)
     public Cinema() {}
 
-    public Cinema(String id, String name, String address) {
+    public Cinema(String id, String name, String address, String regionId) {
         this.id = id;
         this.name = name;
         this.address = address;
+        this.regionId = regionId;
     }
 
-    // Getters
+
     public String getId() { return id; }
+
     public String getName() { return name; }
     public String getAddress() { return address; }
 
-    // BẮT BUỘC: Để HashSet lọc trùng lặp
+    public String getRegionId() { return regionId; }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         Cinema cinema = (Cinema) o;
-        // So sánh bằng ID rạp
         return Objects.equals(id, cinema.id);
     }
 
     @Override
     public int hashCode() {
-        // Dùng ID rạp
         return Objects.hash(id);
     }
 }

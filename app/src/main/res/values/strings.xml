@@ -3,25 +3,38 @@
     <string name="app_name" translatable="false">Cine Pople</string>
 
     <!-- Button -->
-    <string name="btn_submit">SUBMIT</string>
-    <string name="btn_login">LOGIN</string>
-    <string name="btn_sign_up">SIGN UP</string>
-    <string name="btn_select_session">SELECT SESSION</string>
-    <string name="btn_next">NEXT</string>
-    <string name="btn_continue">CONTINUE</string>
-    <string name="btn_infomation">INFORMATION</string>
-    <string name="btn_info">INFO</string>
-    <string name="btn_book">BOOK</string>
-    <string name="btn_cancel">CANCEL</string>
+    <string name="btn_submit">Submit</string>
+    <string name="btn_login">Login</string>
+    <string name="btn_sign_up">Sign Up</string>
+    <string name="btn_select_session">Select Session</string>
+    <string name="btn_next">Next</string>
+    <string name="btn_continue">Continue</string>
+    <string name="btn_infomation">Information</string>
+    <string name="btn_info">Info</string>
+    <string name="btn_book">Book</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="btn_save">Save</string>
+
+    <string name="create_profile_title">COMPLETE YOUR PROFILE</string>
+    <string name="create_profile_subtitle">Add the finishing touches to your profile...</string>
+
+    <string name="select_gender_tag">Select Gender</string>
+    <string name="gender_male">Male</string>
+    <string name="gender_female">Female</string>
+    <string name="gender_other">Other</string>
 
     <!-- Accessibility (Content Descriptions for images) -->
     <string name="description_btn_return" translatable="false">Button Return</string>
     <string name="description_btn_next" translatable="false">Button Next</string>
+    <string name="description_icon_start" translatable="false">Button Return</string>
     <string name="description_logo_app" translatable="false">Cine Pople Logo</string>
     <string name="description_logo_facebook" translatable="false">Facebook Logo</string>
     <string name="description_logo_google" translatable="false">Google Logo</string>
     <string name="description_logo_other">Other</string>
+    <string name="description_icon_click" translatable="false">Click</string>
 
+    <string name="edit_info_tag">Edit</string>
+    <string name="hint_edit">Enter info</string>
     <!-- EditText -->
     <string name="lb_email" translatable="false">Email</string>
     <string name="hint_email">Enter email</string>
@@ -32,8 +45,8 @@
     <string name="lb_confirm_password">Confirm password</string>
     <string name="hint_confirm_password">Enter password</string>
 
-    <string name="lb_fullname">Full Name</string>
-    <string name="hint_fullname">Enter your fullname</string>
+    <string name="lb_full_name">Full Name</string>
+    <string name="hint_full_name">Enter your full name</string>
 
     <string name="lb_phone">Phone Number</string>
     <string name="hint_phone">Enter your phone</string>
@@ -51,19 +64,6 @@
 
     <string name="login_checkbox_remember_me">Remember me</string>
     <string name="link_forgot_password">Forgot your password?</string>
-
-    <!-- Facebook -->
-<!--    <string name="facebook_app_id">2247219395758210</string>-->
-<!--    <string name="facebook_client_token">7e4f6ecaa5652dacd8ebdf52a16e9c13</string>-->
-
-    <!-- FACEBOOK LOGIN PROTOCOL SCHEME -->
-    <string name="fb_login_protocol_scheme">fb1922996301971245</string>
-
-    <!-- Google -->
-<!--    <string name="default_web_client_id">-->
-<!--        797797873300-omolfq7mmff7n2f5kuj46t9oi7k0ciot.apps.googleusercontent.com-->
-<!--    </string>-->
-
 
     <string name="login_seperate_or_login_with">Or login with</string>
 
@@ -111,6 +111,22 @@
         <string name="profile_seperate_about">About</string>
                 <string name="profile_link_info">About Cine Pople</string>
                 <string name="profile_logout">Logout</string>
+
+    <!-- Search Fragment -->
+    <string name="main_tag_search">Search</string>
+    <string name="search_hint_search">Searching&#8230;</string>
+    <string name="search_chip_all">All</string>
+    <string name="search_chip_now_playing">Now Playing</string>
+    <string name="search_chip_coming_soon">Coming Soon</string>
+    <string name="search_no_result">Not Found</string>
+    <string name="search_btn_filter">Filter</string>
+
+    <string name="age_rating_desc">For audiences </string>
+
+<!--    -->
+<string name="assistant_tag">ASSISTANT</string>
+    <string name="language_tag">Language</string>
+
 
 <!--    Dialog -->
     <string name="dialog_login_required_title">Login Required</string>

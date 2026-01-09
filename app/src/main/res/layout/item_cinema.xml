@@ -5,7 +5,8 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     app:cardCornerRadius="12dp"
-    app:cardElevation="2dp"
+    app:cardElevation="4dp"
+    android:layout_margin="10dp"
     app:cardBackgroundColor="@android:color/white"
     android:layout_marginBottom="16dp">
 
@@ -19,40 +20,30 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:text="Cine Pople 1"
-            android:textColor="@android:color/black"
+            android:textColor="@color/text_color"
             android:textSize="16sp"
             android:textStyle="bold"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintEnd_toStartOf="@+id/text_cinema_distance"/>
+            app:layout_constraintTop_toTopOf="parent"/>
 
         <TextView
             android:id="@+id/text_cinema_address"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
+            android:layout_marginTop="10dp"
+            android:maxLines="2"
             android:text="Thu Duc, Ho Chi Minh City"
-            android:textSize="14sp"
-            android:textColor="#555555"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/text_cinema_name"
-            app:layout_constraintEnd_toEndOf="@id/text_cinema_name"/>
-
-        <TextView
-            android:id="@+id/text_cinema_distance"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="1.0km"
-            android:textColor="@color/main_color"
+            android:textColor="@color/text_color"
             android:textSize="14sp"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/text_cinema_name" />
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/recycler_time_slots"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="10dp"
             app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
             app:spanCount="3"
             app:layout_constraintEnd_toEndOf="parent"

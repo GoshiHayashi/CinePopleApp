@@ -1,23 +1,39 @@
 package course.examples.cinepople.domain;
+import com.google.gson.annotations.SerializedName;
 
 public class User {
+    @SerializedName("id")
     private String id;
+    @SerializedName("displayName")
     private String name;
+    @SerializedName("email")
     private String email;
+    @SerializedName("phone")
     private String phone;
-    private String dob; // day of birth
+    @SerializedName("dob")
+    private String dob;
+    @SerializedName("gender")
     private String gender;
-    private String avtUrl;
+    @SerializedName("photoURL")
+    private String photoUrl;
+    @SerializedName("rank")
+    private String rank;
+    @SerializedName("totalPending")
+    private int totalPending;
+    @SerializedName("currentPoint")
+    private int currentPoint;
 
     public User() {}
-    public User(String name, String email, String phone, String dob, String gender, String avtUrl) {
+    public User(String name, String email, String phone, String dob, String gender, String photoUrl) {
         this.name = name;
         this.email = email;
         this.phone = phone;
         this.dob = dob;
         this.gender = gender;
-        this.avtUrl = avtUrl;
+        this.photoUrl = photoUrl;
     }
+
+    public String getId() { return id; }
 
     public String getName() { return name; }
     public void setName(String name) { this.name = name; }
@@ -34,6 +50,12 @@ public class User {
     public String getGender() { return gender; }
     public void setGender(String gender) { this.gender = gender; }
 
-    public String getAvtUrl() { return avtUrl; }
-    public void setAvtUrl(String avtUrl) { this.avtUrl = avtUrl; }
+    public String getPhotoUrl() { return photoUrl; }
+    public void setPhotoUrl(String photoUrl) { this.photoUrl = photoUrl; }
+    public void getPhotoUrl(String photoUrl) { this.photoUrl = photoUrl; }
+
+    public String getRank() { return rank; }
+    public void setRank(String rank) { this.rank = rank; }
+    public int getTotalPending() { return this.totalPending; }
+    public int getCurrentPoint() { return this.currentPoint; }
 }

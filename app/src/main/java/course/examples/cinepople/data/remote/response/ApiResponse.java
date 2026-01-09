@@ -10,7 +10,7 @@ public class ApiResponse<T> {
     private String message;
 
     @SerializedName("data")
-    private T data; // Dữ liệu thực tế (List<Showtime>, List<Movie>,...)
+    private T data;
 
     public boolean isSuccess() {
         return success;

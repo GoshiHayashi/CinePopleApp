@@ -53,7 +53,7 @@ public class Showtime implements Serializable {
     public String getCinemaId() { return cinemaId; }
     public String getCinemaName() { return cinemaName; }
     public String getRoomName() { return roomName; }
-    public String getStartTimeRaw() { return startTime; } // Lấy chuỗi gốc
+    public String getStartTimeRaw() { return startTime; }
     public String getEndTime() { return endTime; }
     public int getTotalSeats() { return totalSeats; }
     public Map<String, Seat> getSeatMap() { return seatMap; }

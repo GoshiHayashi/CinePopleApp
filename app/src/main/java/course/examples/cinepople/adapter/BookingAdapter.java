@@ -92,15 +92,14 @@ public class BookingAdapter extends RecyclerView.Adapter<BookingAdapter.TicketVi
         String status = booking.getStatus() != null ? booking.getStatus().toLowerCase() : "";
 
         if (status.equals("confirmed") || status.equals("paid") || status.equals("success")) {
-            holder.tvStatus.setText("ĐÃ THANH TOÁN");
+            holder.tvStatus.setText("PAID");
             holder.tvStatus.setTextColor(ContextCompat.getColor(context, android.R.color.holo_green_dark));
         } else {
-            holder.tvStatus.setText("CHƯA THANH TOÁN");
+            holder.tvStatus.setText("UNPAID");
             holder.tvStatus.setTextColor(ContextCompat.getColor(context, android.R.color.holo_red_dark));
         }
 
 
-        // 4. Xử lý sự kiện Click
         holder.itemView.setOnClickListener(v -> {
             if (listener != null) {
                 listener.onTicketClick(booking);
@@ -113,7 +112,6 @@ public class BookingAdapter extends RecyclerView.Adapter<BookingAdapter.TicketVi
         return bookingList != null ? bookingList.size() : 0;
     }
 
-    // --- Helper: Format ngày giờ (Đã tối ưu hóa và thêm Log) ---
     private String formatDate(String isoDate) {
         if (isoDate == null || isoDate.isEmpty()) return "N/A";
 

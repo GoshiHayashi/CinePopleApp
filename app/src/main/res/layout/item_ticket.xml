@@ -1,93 +1,87 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="12dp"
-    android:layout_marginHorizontal="4dp"
+    android:layout_marginVertical="10dp"
+    android:layout_marginHorizontal="20dp"
     app:cardCornerRadius="12dp"
     app:cardElevation="4dp"
-    app:cardBackgroundColor="@color/background_color">
+    app:cardBackgroundColor="@color/background_main">
+
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:padding="12dp">
 
-        <com.google.android.material.imageview.ShapeableImageView
-            android:id="@+id/img_ticket_poster"
-            android:layout_width="80dp"
-            android:layout_height="110dp"
-            android:scaleType="centerCrop"
-            android:src="@color/background_color"
-            app:shapeAppearanceOverlay="@style/ShapeAppearance.App.TopCornersRounded"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent"/>
-
         <TextView
-            android:id="@+id/tv_ticket_movie_title"
+            android:id="@+id/tv_movie_title"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="16dp"
-            android:text="The Batman"
+            android:ellipsize="end"
+            android:fontFamily="@font/montserrat_bold"
+            android:maxLines="1"
+            android:text="Title"
+            android:textColor="@color/text_primary"
             android:textSize="16sp"
             android:textStyle="bold"
-            android:textColor="@color/text_color"
-            android:maxLines="1"
-            android:ellipsize="end"
-            app:layout_constraintStart_toEndOf="@id/img_ticket_poster"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="@id/img_ticket_poster" />
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
 
         <TextView
-            android:id="@+id/tv_ticket_date_time"
+            android:id="@+id/tv_date_time"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
+            android:layout_height="20dp"
+            android:layout_marginTop="5dp"
             android:text="14 Apr, 2024 • 19:30"
+            android:fontFamily="@font/montserrat_semibold"
             android:textSize="13sp"
-            android:textColor="#757575"
-            app:layout_constraintStart_toStartOf="@id/tv_ticket_movie_title"
+            android:textColor="@color/text_primary"
+            app:layout_constraintStart_toStartOf="@id/tv_movie_title"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/tv_ticket_movie_title" />
+            app:layout_constraintTop_toBottomOf="@id/tv_movie_title" />
 
         <TextView
-            android:id="@+id/tv_ticket_cinema"
+            android:id="@+id/tv_cinema"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
+            android:layout_height="20dp"
+            android:layout_marginTop="5dp"
             android:text="CGV Vincom • Hall 3"
+            android:fontFamily="@font/montserrat_semibold"
             android:textSize="13sp"
-            android:textColor="#757575"
-            app:layout_constraintStart_toStartOf="@id/tv_ticket_movie_title"
+            android:textColor="@color/text_primary"
+            app:layout_constraintStart_toStartOf="@id/tv_movie_title"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/tv_ticket_date_time" />
+            app:layout_constraintTop_toBottomOf="@id/tv_date_time" />
 
         <TextView
-            android:id="@+id/tv_ticket_seats"
+            android:id="@+id/tv_seats"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
+            android:layout_height="20dp"
+            android:layout_marginTop="5dp"
             android:text="Seats: F4, F5"
-            android:textSize="14sp"
             android:textStyle="bold"
             android:textColor="@color/main_color"
-            app:layout_constraintStart_toStartOf="@id/tv_ticket_movie_title"
+            android:fontFamily="@font/montserrat_semibold"
+            android:textSize="13sp"
+            app:layout_constraintStart_toStartOf="@id/tv_movie_title"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/tv_ticket_cinema" />
+            app:layout_constraintTop_toBottomOf="@id/tv_cinema" />
 
         <TextView
-            android:id="@+id/tv_ticket_status"
+            android:id="@+id/tv_status"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="PAID"
-            android:textSize="12sp"
+            android:background="#E0F2F1"
             android:paddingHorizontal="8dp"
             android:paddingVertical="2dp"
-            android:background="#E0F2F1"
+            android:text="PAID"
             android:textColor="#00695C"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"/>
+            android:textSize="12sp"
+            app:layout_constraintBottom_toBottomOf="@+id/tv_seats"
+            app:layout_constraintEnd_toEndOf="@+id/tv_seats" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </androidx.cardview.widget.CardView>

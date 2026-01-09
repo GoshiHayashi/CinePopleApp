@@ -174,19 +174,27 @@ public class CinemaSelectFragment extends Fragment
         });
     }
 
+    // Trong CinemaSelectFragment.java
+
     private void observeCinemaViewModel() {
         cinemaViewModel.getCinemas().observe(getViewLifecycleOwner(), cinemas -> {
             if (cinemas != null) {
                 Log.d(TAG, "Cinema API: Nhận được " + cinemas.size() + " rạp.");
+
+                // 1. Cập nhật Map địa chỉ
                 cinemaAddressMap.clear();
                 for (Cinema c : cinemas) {
-                    if (c.getName() != null && c.getAddress() != null) {
-                        cinemaAddressMap.put(c.getName(), c.getAddress());
+                    if (c.getName() != null) {
+                        // Ưu tiên lấy address, nếu null thì lấy regionId tạm
+                        String addr = c.getAddress() != null ? c.getAddress() : "Khu vực: " + c.getRegionId();
+                        cinemaAddressMap.put(c.getName(), addr);
                     }
                 }
-                // Cập nhật Map địa chỉ vào Adapter
+
+                // 2. 🟢 CẬP NHẬT ADAPTER NGAY LẬP TỨC
                 if (cinemaAdapter != null) {
                     cinemaAdapter.setAddressMap(cinemaAddressMap);
+                    cinemaAdapter.notifyDataSetChanged(); // ⚠️ Bắt buộc có dòng này để UI vẽ lại địa chỉ
                 }
             }
         });

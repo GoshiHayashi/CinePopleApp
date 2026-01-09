@@ -4,17 +4,21 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/background_color"
+    android:background="@color/background_main"
     android:orientation="vertical"
     android:fitsSystemWindows="true"
     tools:context=".fragment.profile.ProfileFragment">
 
+<!--    HEADER TAG     -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/header_layout"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
-        android:layout_marginTop="10dp"
+        android:background="@color/background_main"
+        android:elevation="10dp"
         android:gravity="center_horizontal"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
         <TextView
@@ -24,19 +28,12 @@
             android:fontFamily="@font/montserrat_bold"
             android:text="@string/main_profile_tag"
             android:textAllCaps="true"
-            android:textColor="@color/text_color"
+            android:textColor="@color/text_primary"
             android:textSize="18sp"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintBottom_toTopOf="@+id/view_divider"
+            app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent" />
-
-        <View
-            android:id="@+id/view_divider"
-            android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:background="@color/line_color"
-            app:layout_constraintBottom_toBottomOf="parent" />
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 
     <ScrollView
@@ -52,7 +49,7 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:paddingHorizontal="20dp"
-            android:paddingTop="10dp"
+            android:paddingTop="15dp"
             android:paddingBottom="100dp">
 
             <!-- Thông tin User -->
@@ -85,19 +82,75 @@
                         android:id="@+id/tv_user_name"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:textAllCaps="true"
                         android:fontFamily="@font/montserrat_bold"
-                        android:textColor="@color/text_color"
-                        android:textSize="16sp"
-                        tools:text="Nguyen Hoang Loc" />
+                        android:textColor="@color/text_primary"
+                        android:textSize="14sp"
+                        android:paddingBottom="3dp"
+                        tools:text="USER NAME" />
 
                     <TextView
-                        android:id="@+id/tv_user_email"
+                        android:id="@+id/tv_rank"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:fontFamily="@font/montserrat_medium"
-                        android:textColor="@color/text_color"
+                        android:layout_marginEnd="10dp"
+                        android:textAllCaps="true"
+                        android:fontFamily="@font/montserrat_bold"
+                        android:textColor="@color/main_color"
                         android:textSize="14sp"
-                        tools:text="123456@gmail.com" />
+                        android:paddingBottom="3dp"
+                        tools:text="Rank" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/montserrat_medium"
+                            android:textColor="@color/text_primary"
+                            android:textSize="14sp"
+                            android:layout_marginEnd="3dp"
+                            android:text="Point:" />
+
+                        <TextView
+                            android:id="@+id/tv_point"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/montserrat_bold"
+                            android:textColor="@color/text_primary"
+                            android:textSize="15sp"
+                            android:text="0" />
+
+                        <View
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"/>
+
+                        <TextView
+                            android:id="@+id/tv_pending_tag"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/montserrat_medium"
+                            android:textColor="@color/text_primary"
+                            android:textSize="15sp"
+                            android:layout_marginEnd="3dp"
+                            android:text="Pending:" />
+
+                        <TextView
+                            android:id="@+id/tv_total_pending"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/montserrat_bold"
+                            android:textColor="@color/text_primary"
+                            android:textSize="15sp"
+                            android:text="0" />
+                        <View
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"/>
+                    </LinearLayout>
                 </LinearLayout>
             </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -153,7 +206,7 @@
                     android:id="@+id/tv_header_general"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textColor="@color/text_color"
+                    android:textColor="@color/text_primary"
                     android:paddingStart="0dp"
                     android:paddingEnd="8dp"
                     android:text="@string/profile_seperate_general" />
@@ -232,7 +285,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textColor="@color/text_color"
+                    android:textColor="@color/text_primary"
                     android:paddingStart="0dp"
                     android:paddingEnd="8dp"
                     android:text="@string/profile_seperate_about" />

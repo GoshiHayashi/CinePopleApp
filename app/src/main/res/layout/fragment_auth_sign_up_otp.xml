@@ -40,18 +40,22 @@
 
         <EditText
             android:id="@+id/et_otp_1"
+            android:layout_marginHorizontal="10dp"
             style="@style/OtpEditTextStyle"
             android:inputType="numberDecimal"/>
         <EditText
             android:id="@+id/et_otp_2"
+            android:layout_marginHorizontal="10dp"
             style="@style/OtpEditTextStyle"
             android:inputType="phone"/>
         <EditText
             android:id="@+id/et_otp_3"
+            android:layout_marginHorizontal="10dp"
             style="@style/OtpEditTextStyle"
             android:inputType="phone"/>
         <EditText
             android:id="@+id/et_otp_4"
+            android:layout_marginHorizontal="10dp"
             style="@style/OtpEditTextStyle"
             android:inputType="phone"/>
 

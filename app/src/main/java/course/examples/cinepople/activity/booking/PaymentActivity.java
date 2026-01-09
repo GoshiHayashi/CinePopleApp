@@ -1,30 +1,33 @@
 package course.examples.cinepople.activity.booking;
 
 import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
-import android.widget.TextView;
 import android.widget.Toast;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.lifecycle.ViewModelProvider;
 
-// Import các lớp Activity, Binding
+import course.examples.cinepople.activity.main.MainActivity;
 import course.examples.cinepople.R;
-import course.examples.cinepople.activity.main.MainActivity; // 🟢 Cần Import MainActivity
 import course.examples.cinepople.databinding.ActivityPaymentBinding;
-// ... (Các imports khác)
+import course.examples.cinepople.viewmodel.PaymentViewModel;
 
 public class PaymentActivity extends AppCompatActivity {
 
-    // ... (các biến khác) ...
-
-    // 🟢 HẰNG SỐ NAVIGATION
+    private static final String TAG = "PaymentActivity";
+    public static final String BOOKING_ID_KEY = "KEY_BOOKING_ID";
+    public static final String TOTAL_PAYMENT_KEY = "KEY_TOTAL_PAYMENT";
     public static final String NAV_TARGET_TAB_KEY = "NAV_TAB";
-    public static final int TAB_HOME = 0;    // Giả sử Home là tab index 0
-    public static final int TAB_TICKETS = 2; // Giả sử Tickets là tab index 2
+    public static final int TAB_HOME = 0;
+    public static final int TAB_TICKETS = 2;
 
     private ActivityPaymentBinding binding;
+    private PaymentViewModel paymentViewModel;
+    private String bookingId;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -32,86 +35,118 @@ public class PaymentActivity extends AppCompatActivity {
         binding = ActivityPaymentBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
-        // ... (Code setup khác giữ nguyên) ...
+        paymentViewModel = new ViewModelProvider(this).get(PaymentViewModel.class);
+        bookingId = getIntent().getStringExtra(BOOKING_ID_KEY);
 
-        // 3. Xử lý nút thanh toán MoMo (Thay cho logic thanh toán thật)
-        binding.btnPaymentMomo.setOnClickListener(v -> handleMomoClick());
+        // Setup Toolbar
+        binding.toolbar.setNavigationOnClickListener(v -> onBackPressed());
+
+        // Lắng nghe sự kiện click thanh toán
+        binding.btnPaymentMomo.setOnClickListener(v -> handlePaymentClick("momo"));
+
+        // Quan sát kết quả API lấy link thanh toán
+        observePaymentViewModel();
+
+        // 🟢 Kiểm tra DeepLink ngay khi mở (phòng trường hợp Activity bị kill và tạo lại)
+        handleDeepLink(getIntent());
     }
 
-    private void handleMomoClick() {
-        // ... (Logic gọi MoMo SDK / API giữ nguyên) ...
+    // =================================================================================
+    // 🟢 HÀM QUAN TRỌNG NHẤT: Xử lý khi quay lại từ MoMo
+    // =================================================================================
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent); // Cập nhật Intent mới nhất cho Activity
+        Log.d(TAG, "onNewIntent: Người dùng đã quay lại App.");
 
-        // 🟢 GIẢ LẬP KẾT QUẢ THÀNH CÔNG (Sau khi API S2S báo OK)
-        showSuccessDialog(); // ⬅️ Gọi dialog thành công
+        // Gọi hàm xử lý kết quả
+        handleDeepLink(intent);
     }
 
-    // --- NAVIGATION HELPERS ---
+    private void handleDeepLink(Intent intent) {
+        Uri data = intent.getData();
+        // Kiểm tra xem có dữ liệu DeepLink không
+        if (data != null && "cinepople".equals(data.getScheme())) {
+            Log.d(TAG, "DeepLink Data: " + data.toString());
 
-    private void navigateToMainTab(int tabIndex) {
-        Intent intent = new Intent(this, MainActivity.class);
+            String resultCode = data.getQueryParameter("resultCode");
+            String message = data.getQueryParameter("message");
 
-        // Cờ quan trọng: Xóa Activity Stack (SelectSeats, ReviewSummary, Payment)
-        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+            // MoMo: resultCode = 0 là Thành công
+            if ("0".equals(resultCode)) {
+                Log.i(TAG, "Thanh toán MoMo thành công!");
 
-        // Truyền index tab muốn mở
-        intent.putExtra(NAV_TARGET_TAB_KEY, tabIndex);
+                // 🟢 HIỂN THỊ DIALOG THÀNH CÔNG NGAY LẬP TỨC
+                showSuccessDialog();
 
-        startActivity(intent);
-        finish(); // Đóng Activity Payment
+            } else if (resultCode != null) {
+                // Thanh toán thất bại hoặc hủy
+                Log.e(TAG, "Thanh toán thất bại: " + message);
+                Toast.makeText(this, "Giao dịch thất bại: " + message, Toast.LENGTH_LONG).show();
+            }
+        }
+    }
+    // =================================================================================
+
+    private void handlePaymentClick(String method) {
+        if (bookingId == null) return;
+        // Gọi API lấy link thanh toán
+        paymentViewModel.confirmPayment(bookingId, method);
     }
 
-    // --- DIALOGS ---
+    private void observePaymentViewModel() {
+        paymentViewModel.getPaymentSuccess().observe(this, response -> {
+            if (response != null && response.getPaymentUrl() != null) {
+                // Mở MoMo qua Intent
+                try {
+                    Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(response.getPaymentUrl()));
+                    startActivity(intent);
+                } catch (Exception e) {
+                    Toast.makeText(this, "Không tìm thấy ứng dụng thanh toán.", Toast.LENGTH_SHORT).show();
+                }
+            }
+        });
 
-    /**
-     * Hiển thị Dialog khi thanh toán thành công (Theo hình)
-     */
+    }
+
+    // 🟢 Hàm hiển thị Dialog Thành công
     private void showSuccessDialog() {
-        AlertDialog.Builder builder = new AlertDialog.Builder(this, R.style.AlertDialogTheme);
+        if (isFinishing()) return;
+
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        // Inflate layout XML đã tạo ở Bước 1
         View dialogView = LayoutInflater.from(this).inflate(R.layout.dialog_payment_success, null);
         builder.setView(dialogView);
-        final AlertDialog dialog = builder.create();
 
-        // 1. Logic nút "View My Ticket"
+        AlertDialog dialog = builder.create();
+
+        // Xử lý nút "Xem Vé" -> Chuyển sang Tab Vé
         dialogView.findViewById(R.id.btn_view_ticket).setOnClickListener(v -> {
             dialog.dismiss();
             navigateToMainTab(TAB_TICKETS);
         });
 
-        // 2. Logic nút "Go Home"
+        // Xử lý nút "Về Trang Chủ" -> Chuyển sang Tab Home
         dialogView.findViewById(R.id.btn_go_home).setOnClickListener(v -> {
             dialog.dismiss();
             navigateToMainTab(TAB_HOME);
         });
 
+        // Làm nền dialog trong suốt (để bo góc đẹp hơn)
         if (dialog.getWindow() != null) {
             dialog.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
         }
-        dialog.setCancelable(false);
+
+        dialog.setCancelable(false); // Bắt buộc người dùng chọn nút
         dialog.show();
     }
 
-    /**
-     * Hiển thị Dialog khi thanh toán thất bại (Không thành công)
-     */
-    private void showFailureDialog(String message) {
-        AlertDialog.Builder builder = new AlertDialog.Builder(this, R.style.AlertDialogTheme);
-        View dialogView = LayoutInflater.from(this).inflate(R.layout.dialog_payment_failure, null);
-        builder.setView(dialogView);
-        final AlertDialog dialog = builder.create();
-
-        // Gán thông báo lỗi
-        TextView tvMessage = dialogView.findViewById(R.id.tv_failure_message);
-        tvMessage.setText(message);
-
-        // Nút Cancel/Dismiss
-        dialogView.findViewById(R.id.btn_cancel_dismiss).setOnClickListener(v -> {
-            dialog.dismiss();
-        });
-
-        if (dialog.getWindow() != null) {
-            dialog.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
-        }
-        dialog.setCancelable(true); // Cho phép hủy
-        dialog.show();
+    private void navigateToMainTab(int tabIndex) {
+        Intent intent = new Intent(this, MainActivity.class);
+        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+        intent.putExtra(NAV_TARGET_TAB_KEY, tabIndex);
+        startActivity(intent);
+        finish();
     }
 }

@@ -7,7 +7,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fitsSystemWindows="true"
-    android:background="@color/background_color"
+    android:background="@color/background_main"
     tools:context=".fragment.home.HomeFragment">
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -15,7 +15,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center_horizontal"
-        android:background="@color/background_color"
+        android:background="@color/white_main_color"
         android:elevation="10dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -77,7 +77,45 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical">
+                android:orientation="vertical"
+                android:background="@color/main_color"
+                android:layout_marginTop="10dp">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/advertisement"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <androidx.viewpager2.widget.ViewPager2
+                        android:layout_width="match_parent"
+                        android:layout_height="150dp"
+                        android:clipChildren="false"
+                        android:clipToPadding="false"
+                        android:paddingStart="60dp"
+                        android:paddingEnd="60dp"
+                        android:elevation="10dp"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintBottom_toBottomOf="parent" />
+
+                    <ProgressBar
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:visibility="gone" tools:visibility="visible"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="vertical"
+                android:background="@color/main_color">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -85,8 +123,6 @@
                     android:layout_marginTop="10dp"
                     android:gravity="center_horizontal">
 
-                    <TextView style="@style/TitleTextStyle"
-                        android:text="@string/top_movies" />
                 </LinearLayout>
 
                 <androidx.constraintlayout.widget.ConstraintLayout
@@ -144,7 +180,10 @@
                             android:fontFamily="@font/montserrat_bold"
                             android:textColor="@color/text_color"
                             android:textSize="18sp"
-                            tools:text="The Batman" />
+                            android:textAllCaps="true"
+                            android:maxLines="1"
+                            android:ellipsize="end"
+                            tools:text="Movie Title"/>
 
                         <TextView
                             android:id="@+id/tv_movie_duration"
@@ -152,7 +191,7 @@
                             android:layout_height="wrap_content"
                             android:fontFamily="@font/montserrat_medium"
                             android:textColor="@color/text_color"
-                            android:textSize="12sp"
+                            android:textSize="16sp"
                             tools:text="63 h 36 m 36 s" />
                     </LinearLayout>
 
@@ -187,7 +226,8 @@
                     android:paddingHorizontal="20dp"
                     android:paddingVertical="10dp">
 
-                    <TextView style="@style/TitleTextStyle"
+                    <TextView
+                        style="@style/TitleTextStyle"
                         android:id="@+id/tv_title_now_playing"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
