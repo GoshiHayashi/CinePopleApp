@@ -5,6 +5,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
     android:background="@color/background_color"
     tools:context=".activity.ticket.TicketDetailActivity">
 
@@ -16,31 +17,36 @@
         app2:layout_constraintStart_toStartOf="parent"
         app2:layout_constraintTop_toTopOf="parent"
         app:contentInsetStart="0dp"
+        android:elevation="10dp"
+        android:background="@color/background_color"
         app:layout_constraintTop_toTopOf="parent"
         app:navigationIcon="@drawable/ic_return"
-        app:navigationIconTint="@color/main_color">
+        app:navigationIconTint="@color/background_color">
 
         <ImageView
+            android:id="@+id/btn_return"
             android:layout_width="30dp"
             android:layout_height="30dp"
             android:background="@drawable/ic_return"/>
 
         <TextView
+            android:id="@+id/ticket_title"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
             android:fontFamily="@font/montserrat_bold"
             android:text="TICKET"
+            android:maxLines="2"
+            android:gravity="center_horizontal"
+            android:textAllCaps="true"
             android:textColor="@color/main_color"
             android:textSize="16sp" />
     </com.google.android.material.appbar.MaterialToolbar>
 
     <androidx.constraintlayout.widget.ConstraintLayout
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:paddingHorizontal="24dp"
-        android:paddingVertical="16dp"
-        android:layout_marginTop="20dp"
+        android:id="@+id/constraintLayout2"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
         app2:layout_constraintBottom_toBottomOf="parent"
         app2:layout_constraintEnd_toEndOf="parent"
         app2:layout_constraintStart_toStartOf="parent"
@@ -50,52 +56,25 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/toolbar_ticket_detail">
 
-        <com.google.android.material.card.MaterialCardView
-            android:id="@+id/card_ticket_container"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            app:cardBackgroundColor="@color/background_color"
-            app:cardCornerRadius="16dp"
-            app:cardElevation="8dp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent">
 
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:clipChildren="false"
-                android:clipToPadding="false"
-                android:paddingBottom="20dp">
-
-                <TextView
-                    android:id="@+id/tv_instruction"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="@font/montserrat_medium"
-                    android:text="Show this code to the gatekeeper at the cinema"
-                    android:textColor="@color/text_color"
-                    android:textSize="12sp"
-                    app2:layout_constraintEnd_toEndOf="parent"
-                    app2:layout_constraintStart_toStartOf="parent"
-                    app2:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/img_qr_code" />
+                android:layout_height="match_parent"
+                android:paddingHorizontal="40dp"
+                android:padding="20dp">
 
                 <TextView
                     android:id="@+id/tv_movie_title"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
                     android:fontFamily="@font/montserrat_bold"
                     android:text="The Batman"
                     android:textColor="@color/text_color"
-                    android:textSize="18sp"
+                    android:textSize="20sp"
+                    android:paddingBottom="10dp"
                     app2:layout_constraintStart_toStartOf="parent"
-                    app2:layout_constraintTop_toBottomOf="@+id/tv_instruction"
-                    app:layout_constraintStart_toStartOf="@id/guideline_left"
-                    app:layout_constraintTop_toBottomOf="@id/view_separator" />
+                    app2:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintStart_toStartOf="@id/guideline_left" />
 
                 <LinearLayout
                     android:id="@+id/layout_info_rows"
@@ -135,7 +114,7 @@
                     android:id="@+id/linearLayout3"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal"
+                    android:orientation="vertical"
                     app2:layout_constraintBottom_toBottomOf="parent"
                     app2:layout_constraintEnd_toEndOf="parent"
                     app2:layout_constraintStart_toStartOf="parent"
@@ -145,24 +124,14 @@
                     app:layout_constraintTop_toBottomOf="@id/layout_info_rows">
 
                     <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btn_refund"
-                        style="@style/MyButton.Primary2.FullWidth"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginEnd="8dp"
-                        android:layout_weight="1"
-                        android:text="REFUND" />
-
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btn_send"
+                        android:id="@+id/btn_download"
                         style="@style/MyButton.Primary.FullWidth"
-                        android:layout_width="0dp"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="8dp"
                         android:layout_weight="1"
-                        android:text="SEND"
-                        app:icon="@drawable/ic_send"
-                        app:iconGravity="textStart" />
+                        android:maxLines="1"
+                        android:paddingVertical="14dp"
+                        android:text="DOWNLOAD" />
                 </LinearLayout>
 
                 <androidx.constraintlayout.widget.Guideline
@@ -180,15 +149,13 @@
                     app:layout_constraintGuide_end="24dp" />
 
             </androidx.constraintlayout.widget.ConstraintLayout>
-        </com.google.android.material.card.MaterialCardView>
-
     </androidx.constraintlayout.widget.ConstraintLayout>
 
     <ImageView
         android:id="@+id/img_qr_code"
-        android:layout_width="200dp"
-        android:layout_height="200dp"
-        android:layout_marginVertical="50dp"
+        android:layout_width="300dp"
+        android:layout_height="300dp"
+        android:layout_marginVertical="20dp"
         android:contentDescription="QR Code"
         android:scaleType="fitCenter"
         app2:layout_constraintEnd_toEndOf="parent"
@@ -198,5 +165,21 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         tools:src="@drawable/ic_qr" />
+
+    <TextView
+        android:id="@+id/tv_instruction"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/montserrat_medium"
+        android:text="Show this code to the gatekeeper at the cinema"
+        android:textColor="@color/text_color"
+        android:textSize="13sp"
+        app2:layout_constraintBottom_toTopOf="@+id/constraintLayout2"
+        app2:layout_constraintEnd_toEndOf="parent"
+        app2:layout_constraintStart_toStartOf="parent"
+        app2:layout_constraintTop_toBottomOf="@+id/img_qr_code"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/img_qr_code" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -5,7 +5,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/background_color"
+    android:background="@color/background_main"
     android:fitsSystemWindows="true"
     tools:context=".activity.movie.MovieDetailsActivity">
 
@@ -13,8 +13,7 @@
         android:id="@+id/app_bar_layout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/background_color"
-        app:elevation="10dp">
+        android:background="@color/background_main">
 
         <com.google.android.material.appbar.MaterialToolbar
             android:id="@+id/toolbar"
@@ -25,18 +24,23 @@
             app:navigationIconTint="@color/main_color">
 
             <TextView
-                android:id="@+id/text_toolbar_title"
+                android:id="@+id/tv_toolbar_title"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:textSize="18sp"
                 android:text="The Batman"
                 android:textAlignment="gravity"
                 android:textColor="@color/main_color"
-                android:textSize="18sp"
                 android:textStyle="bold"
+                android:maxLines="2"
+                app:autoSizeTextType="uniform"
+                app:autoSizeMinTextSize="10sp"
+                app:autoSizeMaxTextSize="18sp"
+                app:autoSizeStepGranularity="1sp"
+                android:ellipsize="end"
                 android:fontFamily="@font/montserrat_bold"
                 android:layout_gravity="center" />
         </com.google.android.material.appbar.MaterialToolbar>
-
     </com.google.android.material.appbar.AppBarLayout>
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -45,34 +49,10 @@
         android:layout_height="match_parent"
         app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:id="@+id/footer_layout"
-            android:layout_width="0dp"
-            android:layout_marginHorizontal="20dp"
-            android:layout_height="wrap_content"
-            android:backgroundTint="@color/background_color"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            >
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/button_select_session"
-                style="@style/MyButton.Primary.FullWidth"
-                android:paddingVertical="10dp"
-                android:text="@string/btn_select_session"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintBottom_toBottomOf="parent"/>
-        </androidx.constraintlayout.widget.ConstraintLayout>
-
-
         <androidx.core.widget.NestedScrollView
             android:layout_width="0dp"
             android:layout_height="0dp"
-            app:layout_constraintBottom_toTopOf="@id/footer_layout"
-            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent">
 
@@ -102,11 +82,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:alpha="0.6"
-                        android:background="@color/background_poster"
-                        app:layout_constraintBottom_toBottomOf="parent"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent" />
+                        android:background="@color/background_poster" />
 
                     <ImageView
                         android:id="@+id/image_play_button"
@@ -115,11 +91,10 @@
                         android:contentDescription="Play Trailer"
                         android:src="@drawable/ic_pause"
                         app:layout_constraintBottom_toBottomOf="parent"
-                        app:layout_constraintEnd_toEndOf="@+id/image_banner"
-                        app:layout_constraintStart_toStartOf="@+id/image_banner"
-                        app:layout_constraintTop_toTopOf="@+id/image_banner"
-                        app:tint="@color/icon_pause_color" />
-
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:tint="@color/main_color" />
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
                 <com.google.android.material.card.MaterialCardView
@@ -143,106 +118,123 @@
                 </com.google.android.material.card.MaterialCardView>
 
                 <TextView
-                    android:id="@+id/text_movie_title"
+                    android:id="@+id/tv_movie_title"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="16dp"
                     android:layout_marginTop="8dp"
                     android:layout_marginEnd="16dp"
+                    android:textSize="16sp"
                     android:fontFamily="@font/montserrat_bold"
                     android:text="The Batman"
-                    android:textColor="@color/text_color"
-                    android:textSize="20sp"
+                    android:maxLines="2"
+                    app:autoSizeTextType="uniform"
+                    app:autoSizeMinTextSize="13sp"
+                    app:autoSizeMaxTextSize="16sp"
+                    app:autoSizeStepGranularity="1sp"
+                    android:textColor="@color/text_primary"
                     android:textStyle="bold"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toEndOf="@id/card_poster"
                     app:layout_constraintTop_toBottomOf="@id/banner_container" />
 
                 <TextView
-                    android:id="@+id/text_genre"
+                    android:id="@+id/tv_genre"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
                     android:fontFamily="@font/montserrat"
                     android:text="Action, Crime, Drama"
-                    android:textColor="@color/text_color"
+                    android:textColor="@color/text_primary"
                     android:textSize="12sp"
-                    app:layout_constraintEnd_toEndOf="@id/text_movie_title"
-                    app:layout_constraintStart_toStartOf="@id/text_movie_title"
-                    app:layout_constraintTop_toBottomOf="@id/text_movie_title" />
+                    android:maxLines="2"
+                    app:layout_constraintEnd_toEndOf="@id/tv_movie_title"
+                    app:layout_constraintStart_toStartOf="@id/tv_movie_title"
+                    app:layout_constraintTop_toBottomOf="@id/tv_movie_title" />
 
                 <TextView
-                    android:id="@+id/text_age_rating"
+                    android:id="@+id/tv_age_rating"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
-                    android:background="@drawable/bg_rating"
-                    android:paddingLeft="8dp"
-                    android:paddingTop="2dp"
-                    android:paddingRight="8dp"
-                    android:paddingBottom="2dp"
+                    android:background="@drawable/bg_main_color"
+                    android:fontFamily="@font/montserrat_semibold"
+                    android:paddingHorizontal="8dp"
+                    android:paddingVertical="4dp"
                     android:text="16+"
                     android:textColor="@color/rating_text_color"
                     android:textSize="12sp"
                     android:textStyle="bold"
-                    app:layout_constraintStart_toStartOf="@id/text_genre"
-                    app:layout_constraintTop_toBottomOf="@id/text_genre" />
+                    app:layout_constraintStart_toStartOf="@id/tv_genre"
+                    app:layout_constraintTop_toBottomOf="@id/tv_genre" />
 
                 <TextView
-                    android:id="@+id/text_age_rating_desc"
+                    android:id="@+id/tv_age_rating_desc"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="8dp"
                     android:fontFamily="@font/montserrat"
                     android:text="For audiences 16 and older"
-                    android:textColor="@color/text_color"
+                    android:textColor="@color/text_primary"
                     android:textSize="12sp"
-                    app:layout_constraintBottom_toBottomOf="@id/text_age_rating"
-                    app:layout_constraintEnd_toEndOf="@id/text_genre"
-                    app:layout_constraintStart_toEndOf="@id/text_age_rating"
-                    app:layout_constraintTop_toTopOf="@id/text_age_rating" />
-
-                <ImageView
-                    android:id="@+id/image_like"
-                    android:layout_width="32dp"
-                    android:layout_height="32dp"
-                    android:layout_marginTop="12dp"
-                    android:background="?attr/selectableItemBackgroundBorderless"
-                    android:padding="4dp"
-                    android:src="@drawable/ic_list"
-                    app:layout_constraintStart_toStartOf="@id/text_age_rating"
-                    app:layout_constraintTop_toBottomOf="@id/text_age_rating" />
+                    app:layout_constraintBottom_toBottomOf="@id/tv_age_rating"
+                    app:layout_constraintEnd_toEndOf="@id/tv_genre"
+                    app:layout_constraintStart_toEndOf="@id/tv_age_rating"
+                    app:layout_constraintTop_toTopOf="@id/tv_age_rating" />
 
                 <TextView
-                    android:id="@+id/text_imdb_rating"
+                    android:id="@+id/tv_imdb_tag"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:background="@drawable/bg_rating"
-                    android:drawablePadding="4dp"
-                    android:gravity="center"
-                    android:paddingLeft="8dp"
-                    android:paddingTop="4dp"
-                    android:paddingRight="8dp"
-                    android:paddingBottom="4dp"
-                    android:text="8.3"
-                    android:textColor="@color/rating_text_color"
-                    android:textStyle="bold"
-                    app:layout_constraintBottom_toBottomOf="@id/image_like"
-                    app:layout_constraintEnd_toEndOf="@id/text_age_rating_desc"
-                    app:layout_constraintTop_toTopOf="@id/image_like" />
+                    android:layout_marginTop="8dp"
+                    android:fontFamily="@font/montserrat_bold"
+                    android:gravity="left"
+                    android:paddingVertical="4dp"
+                    android:text="IMDb:"
+                    android:textColor="@color/main_color"
+                    android:textSize="13dp"
+                    app:layout_constraintHorizontal_bias="0.0"
+                    app:layout_constraintStart_toStartOf="@+id/tv_age_rating"
+                    app:layout_constraintTop_toBottomOf="@+id/tv_age_rating" />
 
+                <TextView
+                    android:id="@+id/tv_imdb_rating"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginStart="3dp"
+                    android:fontFamily="@font/montserrat_bold"
+                    android:gravity="center_horizontal"
+                    android:paddingVertical="4dp"
+                    android:text="8.3"
+                    android:textColor="@color/text_primary"
+                    android:textSize="13dp"
+                    app:layout_constraintStart_toEndOf="@+id/tv_imdb_tag"
+                    app:layout_constraintTop_toBottomOf="@+id/tv_age_rating" />
+
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_select_session"
+                    style="@style/MyButton.Primary.FullWidth"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="16dp"
+                    android:paddingVertical="10dp"
+                    android:text="@string/btn_select_session"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/recycler_actors" />
 
                 <LinearLayout
                     android:id="@+id/layout_details"
-                    android:layout_width="0dp"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
+                    android:layout_marginTop="30dp"
                     android:orientation="horizontal"
-                    android:paddingStart="16dp"
-                    android:paddingEnd="16dp"
+                    android:paddingHorizontal="16dp"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/card_poster">
+                    app:layout_constraintTop_toBottomOf="@+id/tv_imdb_tag">
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -255,7 +247,8 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Release Date"
-                            android:textColor="@color/tag_color"
+                            android:fontFamily="@font/montserrat"
+                            android:textColor="@color/text_primary"
                             android:textSize="14sp" />
 
                         <TextView
@@ -264,11 +257,16 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="4dp"
                             android:text="26/10/2025"
-                            android:textColor="@color/text_color"
+                            android:fontFamily="@font/montserrat_bold"
+                            android:textColor="@color/text_primary"
                             android:textSize="14sp"
                             android:textStyle="bold" />
-
                     </LinearLayout>
+
+                    <View
+                        android:layout_width="1dp"
+                        android:layout_height="match_parent"
+                        android:background="@color/tag_color" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -281,7 +279,8 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Duration"
-                            android:textColor="@color/tag_color"
+                            android:textColor="@color/text_primary"
+                            android:fontFamily="@font/montserrat"
                             android:textSize="14sp" />
 
                         <TextView
@@ -289,12 +288,17 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="4dp"
-                            android:text="1 hours 41 minutes"
-                            android:textColor="@color/text_color"
+                            android:fontFamily="@font/montserrat_bold"
+                            android:text="101 minutes"
+                            android:textColor="@color/text_primary"
                             android:textSize="14sp"
                             android:textStyle="bold" />
-
                     </LinearLayout>
+
+                    <View
+                        android:layout_width="1dp"
+                        android:layout_height="match_parent"
+                        android:background="@color/tag_color" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -307,7 +311,8 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Language"
-                            android:textColor="@color/tag_color"
+                            android:fontFamily="@font/montserrat"
+                            android:textColor="@color/text_primary"
                             android:textSize="14sp" />
 
                         <TextView
@@ -315,133 +320,171 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="4dp"
+                            android:fontFamily="@font/montserrat_bold"
                             android:text="Vietnamese"
-                            android:textColor="@color/text_color"
+                            android:textColor="@color/text_primary"
                             android:textSize="14sp"
                             android:textStyle="bold" />
-
                     </LinearLayout>
                 </LinearLayout>
 
-                <TextView
-                    android:id="@+id/text_description_title"
-                    android:layout_width="wrap_content"
+                <LinearLayout
+                    android:id="@+id/layout_description"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="16dp"
-                    android:layout_marginTop="24dp"
-                    android:text="Description"
-                    android:textColor="@color/main_color"
-                    android:textSize="18sp"
-                    android:textStyle="bold"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/layout_details" />
-
-                <TextView
-                    android:id="@+id/text_description_body"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:layout_marginEnd="16dp"
-                    android:fontFamily="@font/montserrat"
-                    android:lineSpacingExtra="4dp"
-                    android:text="When the Riddler, a sadistic serial killer, begins murdering key political figures in Gotham, Batman is forced to investigate the city's hidden corruption and question his family's involvement."
-                    android:justificationMode="inter_word"
-                    android:textColor="@color/text_color"
-                    android:textSize="13sp"
+                    android:layout_marginTop="16dp"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="16dp"
                     app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="@id/text_description_title"
-                    app:layout_constraintTop_toBottomOf="@id/text_description_title" />
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/layout_details">
+
+                    <TextView
+                        android:id="@+id/tv_description_title"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Description"
+                        android:textColor="@color/main_color"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tv_description_body"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:fontFamily="@font/montserrat"
+                        android:lineSpacingExtra="2dp"
+                        android:text="Mô tả phim..."
+                        android:textColor="@color/text_primary"
+                        android:textSize="13sp" />
+                </LinearLayout>
 
                 <TextView
-                    android:id="@+id/text_actor_title"
+                    android:id="@+id/tv_actor_title"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="16dp"
-                    android:layout_marginTop="24dp"
+                    android:layout_marginTop="20dp"
                     android:text="Director &amp; Actor"
                     android:textColor="@color/main_color"
                     android:textSize="18sp"
                     android:textStyle="bold"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/text_description_body" />
+                    app:layout_constraintTop_toBottomOf="@id/layout_description" />
 
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/recycler_actors"
                     android:layout_width="0dp"
+                    android:layout_marginTop="10dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
                     android:clipToPadding="false"
                     android:orientation="horizontal"
-                    android:paddingStart="16dp"
-                    android:paddingEnd="16dp"
+                    android:paddingHorizontal="16dp"
                     app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/text_actor_title"
+                    app:layout_constraintTop_toBottomOf="@+id/tv_actor_title"
                     tools:listitem="@layout/item_actor" />
 
                 <TextView
-                    android:id="@+id/text_comments_title"
+                    android:id="@+id/tv_comments_title"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="16dp"
-                    android:layout_marginTop="24dp"
+                    android:layout_marginTop="20dp"
                     android:text="Comments"
                     android:textColor="@color/main_color"
                     android:textSize="18sp"
                     android:textStyle="bold"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/recycler_actors" />
+                    app:layout_constraintTop_toBottomOf="@+id/btn_select_session" />
+
+                <RatingBar
+                    android:id="@+id/rating_bar_input"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:numStars="5"
+                    android:stepSize="1.0"
+                    android:rating="0"
+                    style="?android:attr/ratingBarStyleIndicator"
+                    android:theme="@style/RatingBarTheme"
+                    android:isIndicator="false"
+                    app:layout_constraintStart_toStartOf="@+id/tv_comments_title"
+                    app:layout_constraintTop_toBottomOf="@+id/tv_comments_title"/>
 
                 <com.google.android.material.card.MaterialCardView
                     android:id="@+id/card_your_comment"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginHorizontal="16dp"
-                    android:layout_marginTop="12dp"
+                    android:layout_marginTop="8dp"
                     app:cardBackgroundColor="@android:color/transparent"
                     app:cardCornerRadius="12dp"
                     app:cardElevation="0dp"
+                    app:strokeColor="#AAAAAA"
+                    app:strokeWidth="1dp"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/text_comments_title">
+                    app:layout_constraintTop_toBottomOf="@id/rating_bar_input">
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:gravity="center_vertical"
                         android:orientation="horizontal"
-                        android:padding="12dp">
+                        android:padding="4dp">
 
-                        <EditText style="@style/MyEditText.FormInput"
+                        <EditText
                             android:id="@+id/et_your_comment"
-                            android:drawableStart="@drawable/ic_profile"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:background="@null"
                             android:hint="@string/hint_comment"
-                            android:inputType="text"
-                            android:paddingHorizontal="16dp"
-                            android:paddingVertical="16dp" />
+                            android:fontFamily="@font/montserrat"
+                            android:inputType="textCapSentences|textMultiLine"
+                            android:padding="12dp"
+                            android:textSize="14sp" />
+
+                        <ImageView
+                            android:id="@+id/btn_send_comment"
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
+                            android:padding="10dp"
+                            android:src="@drawable/ic_send"
+                            android:background="?attr/selectableItemBackgroundBorderless"
+                            app:tint="@color/main_color" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/recycler_reviews"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:nestedScrollingEnabled="false"
+                    android:paddingBottom="20dp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/card_your_comment"
+                    tools:itemCount="3"
+                    tools:listitem="@layout/item_review" />
+
+                <TextView
+                    android:id="@+id/tv_empty_reviews"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:text="Chưa có đánh giá nào. Hãy là người đầu tiên!"
+                    android:textColor="#888888"
+                    android:visibility="gone"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/card_your_comment" />
+
             </androidx.constraintlayout.widget.ConstraintLayout>
-
         </androidx.core.widget.NestedScrollView>
-
     </androidx.constraintlayout.widget.ConstraintLayout>
-
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/recycler_comments"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:clipToPadding="false"
-        android:orientation="horizontal"
-        android:paddingStart="16dp"
-        android:paddingEnd="16dp"
-        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-        app:layout_anchor="@+id/constraintLayout"
-        app:layout_anchorGravity="bottom|center"
-        tools:itemCount="2"
-        tools:listitem="@layout/item_comment" />
-
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

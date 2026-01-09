@@ -23,7 +23,7 @@
             app:contentInsetStart="0dp">
 
             <ImageButton
-                android:id="@+id/button_return"
+                android:id="@+id/btn_return"
                 android:layout_width="48dp"
                 android:layout_height="48dp"
                 android:background="@android:color/transparent"
